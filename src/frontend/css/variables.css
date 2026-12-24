@@ -1,0 +1,124 @@
+/* Variable CSS - All variable setup for CSS */
+
+/* [Section 1] Root Variable */
+:root {
+    /* Spacing Scale */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+
+    /* Radius Setiup */
+    --radius-sm: 4px;
+    --radius-md: 6px;
+    --radius-lg: 8px;
+    --radius-full: 10px;
+
+    /* Typography */
+    --font-sans: 'Inter', 'Inter Local', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+
+    --text-xs: 0.75rem;   /* 12px */
+    --text-sm: 0.8125rem; /* 13px */
+    --text-md: 0.875rem;  /* 14px */
+    --text-lg: 1rem;      /* 16px */
+    --text-xl: 1.25rem;   /* 20px */
+    --text-2xl: 1.75rem;  /* 28px */
+
+    --fw-regular: 400;
+    --fw-medium: 500;
+    --fw-semibold: 600;
+    --fw-bold: 700;
+
+    /* Layout */
+    --sidebar-width: 248px;
+    --sidebar-width-collapsed: 0px;
+    --topbar-height: 64px;
+
+    /* Transition */
+    --transition-fast: 150ms ease;
+    --transition-base: 250ms ease;
+}
+
+/* [Section 2] Dark Theme Variable */
+[data-theme="dark"] {
+    /* Surface & Background */
+    --bg: #171717;
+    --bg-gradient: radial-gradient(1200px 600px at 80% -10%, rgba(168, 50, 50, 0.12), transparent 60%);
+    --bg-red-glow: linear-gradient(135deg, #1e1e1e 0%, #2b1717 100%);
+    --bg-gray-glow: linear-gradient(270deg, #171717 0%, #1e1e1e 100%);
+    --surface: #252525;
+    --surface-2: #303030;
+    --surface-hover: #383838;
+    --border: #414141;
+    --border-soft: #2e2e2e;
+
+    /* Typography */
+    --text: #ededed;
+    --text-muted: #a3a3a3;
+    --text-faint: #6e6e6e;
+
+    /* Accent */
+    --accent: #d94646;
+    --accent-soft: rgba(217, 70, 70, 0.14);
+    --accent-text: #f08a8a;
+
+    /* Status Colors */
+    --ok: #34d399;
+    --ok-soft: rgba(52, 211, 153, 0.14);
+    --warn: #f59e0b;
+    --warn-soft: rgba(245, 158, 11, 0.14);
+    --crit: #b93838;
+    --crit-soft: rgba(185, 56, 56, 0.16);
+
+    /* Elevation */
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.5), 0 8px 24px rgba(0, 0, 0, 0.3);
+    --shadow-pop: 0 12px 32px rgba(0, 0, 0, 0.6);
+
+    /* UI Controls */
+    --progress-track: #303030;
+    --scrollbar-thumb: #414141;
+}
+
+/* [Section 3] Light Theme Variable */
+[data-theme="light"] {
+    /* Surface & Background */
+    --bg: #f3f4f6;
+    --bg-gradient: radial-gradient(1200px 600px at 80% -10%, rgba(217, 70, 70, 0.08), transparent 60%);
+    --bg-red-glow: linear-gradient(135deg, #ffffff 0%, #f9eeee 100%);
+    --bg-gray-glow: linear-gradient(270deg, #f3f4f6 0%, #e5e7eb 100%);
+    --surface: #ffffff;
+    --surface-2: #f9fafb;
+    --surface-hover: #eceef2;
+    --border: #d1d5db;
+    --border-soft: #e5e7eb;
+
+    /* Typography */
+    --text: #171717;
+    --text-muted: #52525b;
+    --text-faint: #8f96a3;
+
+    /* Accent */
+    --accent: #d94646;
+    --accent-soft: rgba(217, 70, 70, 0.12);
+    --accent-text: #b93838;
+
+    /* Status Colors */
+    --ok: #059669;
+    --ok-soft: rgba(5, 150, 105, 0.12);
+    --warn: #d97706;
+    --warn-soft: rgba(217, 119, 6, 0.12);
+    --crit: #b93838;
+    --crit-soft: rgba(185, 56, 56, 0.12);
+
+    /* Elevation */
+    --shadow-card: 0 1px 2px rgba(23, 23, 23, 0.06), 0 8px 24px rgba(23, 23, 23, 0.05);
+    --shadow-pop: 0 12px 32px rgba(23, 23, 23, 0.12);
+
+    /* UI Controls */
+    --progress-track: #e5e7eb;
+    --scrollbar-thumb: #c4c9d4;
+}
