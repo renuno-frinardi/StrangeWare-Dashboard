@@ -66,7 +66,7 @@
     transition: background var(--transition-fast), color var(--transition-fast);
 }
 
-.nav-item:hover {
+.nav-item[href]:hover {
     background: var(--surface-hover);
     color: var(--text);
 }

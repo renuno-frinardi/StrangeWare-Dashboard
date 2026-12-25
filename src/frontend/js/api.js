@@ -37,13 +37,7 @@ function getMetrics() {
     return getJSON('/metrics');
 }
 
-// Get Backend Health
-function getHealth() {
-    return getJSON('/health');
-}
-
 // Wrapper for each function
 const API = {
     getMetrics: getMetrics,
-    getHealth: getHealth,
 };

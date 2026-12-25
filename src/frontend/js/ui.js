@@ -85,12 +85,18 @@ function handleResize() {
 
 // Mark active nav
 function markActiveNav() {
-    const path = location.pathname.split('/').pop() || 'index.html';
-    const items = document.querySelectorAll('.nav-item');
+    const path = location.pathname === '/index.html' ? '/' : location.pathname;
+    const items = document.querySelectorAll('.nav-item[href]');
 
     for (const item of items) {
         const isActive = item.getAttribute('href') === path;
         item.classList.toggle('active', isActive);
+        if (isActive) {
+            item.setAttribute('aria-current', 'page');
+        }
+        else {
+            item.removeAttribute('aria-current');
+        }
     }
 }
 

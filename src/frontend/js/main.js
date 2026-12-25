@@ -15,18 +15,13 @@ async function poll() {
     try {
         const metrics = await API.getMetrics();
         Dashboard.render(metrics);
+        UI.setConnState('online');
     } catch (err) {
         console.warn('[Dashboard] Failed to fetch metrics:', err.message);
         UI.setConnState('offline');
         Dashboard.renderOffline();
     } finally {
         inFlight = false;
-    }
-
-    try {
-        UI.setConnState('online');
-    } catch (err) {
-        console.error('[Dashboard] Failed to render metrics:', err);
     }
 }
 
