@@ -163,7 +163,7 @@ function renderDashboard(m) {
     if (netSubEl) {
         const totalSent = formatBytes(m.network?.total_sent);
         const totalRecv = formatBytes(m.network?.total_recv);
-        netSubEl.textContent = `Total ↑ ${totalSent} · ↓ ${totalRecv}`;
+        netSubEl.textContent = `Today ↑ ${totalSent} | ↓ ${totalRecv}`;
     }
     if (badgeNet) {
         badgeNet.dataset.level = 'ok';
