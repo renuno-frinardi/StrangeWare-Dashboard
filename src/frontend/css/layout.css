@@ -1,0 +1,188 @@
+/* Layout CSS - Page untuk mengatur struktur layout page CSS */
+
+/* [Section 1] Page (As A Whole) */
+.app {
+    display: grid;
+    grid-template-columns: var(--sidebar-width) 1fr;
+    min-height: 100vh;
+    transition: grid-template-columns var(--transition-base);
+}
+
+.app.sidebar-collapsed {
+    grid-template-columns: var(--sidebar-width-collapsed) 1fr;
+}
+
+/* [Section 2] Sidebar */
+.sidebar {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: var(--bg-gray-glow);
+    border-right: 1px solid var(--border);
+    overflow: hidden auto;
+    transition: transform var(--transition-base);
+    z-index: 40;
+}
+
+.app.sidebar-collapsed .sidebar {
+    transform: translateX(-100%);
+}
+
+/* [Section 3] Main Page (Non-Sidebar) */
+.main {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--bg-red-glow)
+}
+
+/* [Section 4] Topbar */
+.topbar {
+    position: sticky;
+    top: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    height: var(--topbar-height);
+    padding: 0 var(--space-6);
+    background: var(--bg);
+    border-bottom: 1px solid var(--border-soft);
+    box-shadow: var(--shadow-card);
+    z-index: 30;
+}
+
+.topbar-title {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+}
+
+.topbar-title h1 {
+    font-size: var(--text-lg);
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    margin-left: auto;
+}
+
+/* [Section 5] Content */
+.content {
+    flex: 1;
+    padding: var(--space-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    width: 100%;
+}
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-4);
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-4);
+}
+
+.welcome-grid {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: var(--space-4);
+}
+
+.content-footer {
+    top: 0;
+    display: flex;
+    align-items: center;
+    padding:var(--space-4) var(--space-5);
+    border-top: 1px solid var(--border-soft);
+    background: var(--surface);
+    box-shadow: var(--shadow-card);
+    color: var(--text-faint);
+    font-size: var(--text-xs);
+    z-index: 30;
+}
+
+/* [Section 6] Overlay Sidebar (Mobile) */
+.sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 35;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--transition-base);
+}
+
+.sidebar-overlay.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* [Section 7] Responsive (for Tab) */
+@media (max-width: 1200px) {
+    .metrics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .app,
+    .app.sidebar-collapsed {
+        grid-template-columns: 1fr;
+    }
+
+    /* Sidebar jadi drawer */
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: var(--sidebar-width);
+        height: 100dvh;
+        transform: translateX(-100%);
+        box-shadow: var(--shadow-pop);
+    }
+
+    .app.sidebar-collapsed .sidebar {
+        transform: translateX(-100%);
+    }
+
+    .app.sidebar-open .sidebar {
+        transform: translateX(0);
+    }
+
+    .info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .topbar {
+        padding: 0 var(--space-4);
+    }
+
+    .content {
+        padding: var(--space-4);
+    }
+}
+
+/* [Section 8] Responsive (for Phone) */
+@media (max-width: 640px) {
+    .metrics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .clock {
+        display: none;
+    }
+
+    .conn-text {
+        display: none;
+    }
+}

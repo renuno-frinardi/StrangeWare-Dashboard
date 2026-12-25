@@ -1,0 +1,93 @@
+/* Base CSS - Seting up default look between pages */
+
+/* Inter fallback font, if Google CDN is unreachable. File: assets/fonts/inter-latin-var.woff2 (variable font, latin subset) */
+@font-face {
+    font-family: 'Inter Local';
+    src: url('../assets/fonts/inter-latin-var.woff2') format('woff2');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* [Section 1] Config Reset */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: var(--font-sans);
+    font-size: var(--text-md);
+    line-height: 1.5;
+    color: var(--text);
+    background-color: var(--bg);
+    background-image: var(--bg-gradient);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+img, svg {
+    display: block;
+    max-width: 100%;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+a {
+    color: var(--accent-text);
+    text-decoration: none;
+}
+
+time {
+    font-variant-numeric: tabular-nums;
+}
+
+/* [Section 2] Headings */
+h1, h2, h3 {
+    font-weight: var(--fw-semibold);
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+}
+
+/* [Section 3] Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: var(--radius-full);
+    border: 2px solid var(--bg);
+}
+
+/* [Section 4] Focus visibility (a11y) */
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+}
+
+/* [Section 5] Utility */
+.mono {
+    font-family: var(--font-mono);
+}
