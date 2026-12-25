@@ -6,6 +6,8 @@ import (
 	"context"
 	"log"
 	"net"
+	"os"
+	"path/filepath"
 	"sync"
 	"time"
 
@@ -162,11 +164,12 @@ func collectDisks() []DiskStats {
 
 	var out []DiskStats
 	seen := map[string]bool{}
+	hostRoot := os.Getenv("HOST_ROOT")
 	for _, p := range partitions {
 		if pseudo[p.Fstype] || seen[p.Mountpoint] {
 			continue
 		}
-		usage, err := disk.Usage(p.Mountpoint)
+		usage, err := disk.Usage(filepath.Join(hostRoot, p.Mountpoint))
 		if err != nil || usage.Total == 0 {
 			continue
 		}
