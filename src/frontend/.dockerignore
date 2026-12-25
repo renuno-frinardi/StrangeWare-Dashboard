@@ -1,0 +1,12 @@
+**
+!Dockerfile
+!routing/
+!routing/go.mod
+!routing/main.go
+!index.html
+!assets/
+!assets/**
+!css/
+!css/**
+!js/
+!js/**
