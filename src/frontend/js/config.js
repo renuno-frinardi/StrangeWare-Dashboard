@@ -19,6 +19,12 @@ const CONFIG = Object.freeze({
         crit: 90,
     }),
 
+    // Full-scale speeds for the outer (download) and inner (upload) rings.
+    network: Object.freeze({
+        maxDownloadMbps: 100,
+        maxUploadMbps: 100,
+    }),
+
     // Local storage key for theme preferences
     themeStorageKey: 'sw-theme',
 });

@@ -13,8 +13,8 @@ function getEl(selector) {
 
 // Format byte to the best metric
 function formatBytes(bytes, decimals = 1) {
-    if (bytes == null || isNaN(bytes)) {
-        return '-';
+    if (!Number.isFinite(bytes) || bytes < 0) {
+        return '—';
     }
     if (bytes === 0) {
         return '0 B';
@@ -22,7 +22,7 @@ function formatBytes(bytes, decimals = 1) {
 
     const k = 1024;
     const units = ['B', 'KB', 'MB', 'GB', 'TB', 'PB'];
-    const i = Math.min(Math.floor(Math.log(bytes) / Math.log(k)), units.length - 1);
+    const i = Math.max(0, Math.min(Math.floor(Math.log(bytes) / Math.log(k)), units.length - 1));
     const value = (bytes / Math.pow(k, i)).toFixed(i === 0 ? 0 : decimals);
 
     return `${value} ${units[i]}`;
@@ -30,8 +30,8 @@ function formatBytes(bytes, decimals = 1) {
 
 // Format rate
 function formatRate(bytesPerSec) {
-    if (bytesPerSec == null || isNaN(bytesPerSec)) {
-        return '-';
+    if (!Number.isFinite(bytesPerSec) || bytesPerSec < 0) {
+        return '—';
     }
     return `${formatBytes(bytesPerSec)}/s`;
 }
@@ -39,7 +39,7 @@ function formatRate(bytesPerSec) {
 // Format up time
 function formatUptime(sec) {
     if (sec == null || isNaN(sec)) {
-        return '-';
+        return '—';
     }
 
     const days = Math.floor(sec / 86400);
@@ -58,17 +58,8 @@ function formatUptime(sec) {
 
 // [Section 3] Status & Meter
 
-// Constant text definition
-const BADGE_TEXT = {
-    idle: '-',
-    ok: 'Normal',
-    warn: 'Warning',
-    crit: 'Critical'
-}
-
-// Mapping interval to constant
 function levelFor(percent) {
-    if (percent == null || isNaN(percent)) {
+    if (!Number.isFinite(percent)) {
         return 'idle';
     }
     if (percent >= CONFIG.thresholds.crit) {
@@ -80,29 +71,30 @@ function levelFor(percent) {
     return 'ok';
 }
 
-// Setting metric cards meter
-function setMeter(prefix, percent, subText) {
-    const level = levelFor(percent);
-    const valEl = getEl(`#${prefix}-percent`);
-    const barEl = getEl(`#progress-${prefix}`);
-    const badgeEl = getEl(`#badge-${prefix}`);
-    const subEl = getEl(`#${prefix}-sub`);
+function updateRing(name, percent) {
+    const fill = Number.isFinite(percent) ? Math.max(0, Math.min(100, percent)) : 0;
+    getEl(`#progress-${name}`).style.strokeDashoffset = 100 - fill;
+}
 
-    if (valEl) {
-        valEl.textContent = percent != null ? percent.toFixed(1) : '-';
+function setMeter(name, percent, detail) {
+    getEl(`#card-${name}`).dataset.level = levelFor(percent);
+    getEl(`#${name}-percent`).textContent = Number.isFinite(percent) ? `${percent.toFixed(1)}%` : '—';
+    getEl(`#${name}-sub`).textContent = detail;
+    updateRing(name, percent);
+}
+
+function setRate(direction, bytesPerSec, maxMbps) {
+    getEl(`#net-${direction}`).textContent = formatRate(bytesPerSec);
+    getEl(`#net-label-${direction}`).title = `Skala penuh ring: ${maxMbps} Mbps`;
+    const percent = maxMbps > 0 ? bytesPerSec * 8 / (maxMbps * 1_000_000) * 100 : 0;
+    updateRing(direction, percent);
+}
+
+function usageDetail(stats) {
+    if (!stats?.total) {
+        return '—';
     }
-    if (barEl) {
-        barEl.dataset.level = level;
-        const clamped = Math.max(0, Math.min(100, percent || 0));
-        barEl.querySelector('.progress-fill').style.width = `${clamped}%`;
-    }
-    if (badgeEl) {
-        badgeEl.dataset.level = level;
-        badgeEl.textContent = BADGE_TEXT[level];
-    }
-    if (subEl && subText != null) {
-        subEl.textContent = subText;
-    }
+    return `${formatBytes(stats.used)} used\nof ${formatBytes(stats.total)}`;
 }
 
 // Picking disk to monitor
@@ -125,60 +117,39 @@ function pickPrimaryDisk(disks) {
 
 // [Section 4] Rendering all the metrics
 
-// Render the whole metric page with m as response from metric backend
-function renderDashboard(m) {
-    // Render CPU
-    const cpuPercent = m.cpu?.percent;
-    const cpuCores = m.cpu?.cores ?? '-';
-    const load1 = m.load?.avg1?.toFixed(2) ?? '-';
-    setMeter('cpu', cpuPercent, `${cpuCores} cores · load ${load1}`);
+function renderMeters(m) {
+    const load = m.load?.avg1?.toFixed(2) ?? '—';
+    setMeter('cpu', m.cpu?.percent, `Load (1 min)\n${load}`);
+    getEl('#cpu-cores').textContent = m.cpu?.cores || '—';
 
-    // Render Memory
-    const memUsed = formatBytes(m.memory?.used);
-    const memTotal = formatBytes(m.memory?.total);
-    setMeter('memory', m.memory?.percent, `${memUsed} / ${memTotal}`);
+    const memory = m.memory;
+    setMeter('memory', memory?.total ? memory.percent : null, usageDetail(memory));
+    getEl('#memory-remaining').textContent = memory?.total ? formatBytes(memory.total - memory.used) : '—';
 
-    // Render Disk
     const disk = pickPrimaryDisk(m.disks);
-    const mountEl = getEl('#disk-mount');
-    if (mountEl) {
-        mountEl.textContent = disk ? disk.mount : '';
-    }
+    setMeter('disk', disk?.total ? disk.percent : null, usageDetail(disk));
+    getEl('#disk-mount').textContent = disk?.mount || '—';
+    getEl('#disk-fstype').textContent = disk?.fstype || '—';
 
-    const diskSub = disk ? `${formatBytes(disk.used)} / ${formatBytes(disk.total)} · ${disk.fstype || ''}` : '-';
-    setMeter('disk', disk?.percent, diskSub);
+    const network = m.network;
+    setRate('down', network?.bytes_recv_per_sec, CONFIG.network.maxDownloadMbps);
+    setRate('up', network?.bytes_sent_per_sec, CONFIG.network.maxUploadMbps);
+    getEl('#net-recv').textContent = `↓ ${formatBytes(network?.total_recv)}`;
+    getEl('#net-sent').textContent = `↑ ${formatBytes(network?.total_sent)}`;
+}
 
-    // Render Network Rate
-    const upEl = getEl('#net-up');
-    const downEl = getEl('#net-down');
-    const netSubEl = getEl('#net-sub');
-    const badgeNet = getEl('#badge-network');
-
-    if (upEl) {
-        upEl.textContent = formatRate(m.network?.bytes_sent_per_sec);
-    }
-    if (downEl) {
-        downEl.textContent = formatRate(m.network?.bytes_recv_per_sec);
-    }
-    if (netSubEl) {
-        const totalSent = formatBytes(m.network?.total_sent);
-        const totalRecv = formatBytes(m.network?.total_recv);
-        netSubEl.textContent = `Today ↑ ${totalSent} | ↓ ${totalRecv}`;
-    }
-    if (badgeNet) {
-        badgeNet.dataset.level = 'ok';
-        badgeNet.textContent = 'Active';
-    }
+function renderDashboard(m) {
+    renderMeters(m);
 
     // Render System Info
     const host = m.host || {};
     getEl('#server-hostname').textContent = host.hostname || '-';
     getEl('#info-uptime').textContent = formatUptime(host.uptime_sec);
 
-    const loadText = m.load ? `${m.load.avg1.toFixed(2)} - ${m.load.avg5.toFixed(2)} - ${m.load.avg15.toFixed(2)}` : '-';
+    const loadText = [m.load?.avg1, m.load?.avg5, m.load?.avg15].map(value => value?.toFixed(2) ?? '—').join(' - ');
     getEl('#info-load').textContent = loadText;
 
-    const osText = host.os ? `${host.os}${host.platform ? ' · ' + host.platform : ''}` : '-';
+    const osText = host.os ? `${host.os}${host.platform ? ' | ' + host.platform : ''}` : '-';
     getEl('#info-os').textContent = osText;
 
     const ipText = Array.isArray(host.ips) && host.ips.length ? host.ips.join(', ') : '-';
@@ -194,6 +165,7 @@ function renderDashboard(m) {
 
 // Render if offline
 function renderOffline() {
+    renderMeters({});
     getEl('#server-hostname').textContent = 'Server tidak terjangkau';
 }
 
