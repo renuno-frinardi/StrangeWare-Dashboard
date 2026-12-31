@@ -25,6 +25,16 @@ const CONFIG = Object.freeze({
         maxUploadMbps: 100,
     }),
 
+    temperature: Object.freeze({
+        refreshIntervalMs: 10000,
+        ranges: Object.freeze(['1h', '5h', '7h']),
+        defaultRange: '1h',
+        storageKey: 'sw-temperature-range',
+        // Optional Celsius overrides. Otherwise use limits from the sensor.
+        warn: null,
+        crit: null,
+    }),
+
     // Local storage key for theme preferences
     themeStorageKey: 'sw-theme',
 });

@@ -28,11 +28,13 @@ async function poll() {
 // Function to start the Polling
 function startPolling() {
     poll();
+    Temperature.start();
     pollTimer = setInterval(poll, CONFIG.refreshIntervalMs);
 }
 
 // Function to stop the Polling
 function stopPolling() {
+    Temperature.stop();
     clearInterval(pollTimer);
     pollTimer = null;
 }
@@ -50,6 +52,7 @@ function handleVisibilityChange() {
 // Dashboard initializer
 function initDashboard() {
     UI.init();
+    Temperature.init();
     startPolling();
 
     document.addEventListener('visibilitychange', handleVisibilityChange);

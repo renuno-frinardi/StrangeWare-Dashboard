@@ -40,4 +40,11 @@ function getMetrics() {
 // Wrapper for each function
 const API = {
     getMetrics: getMetrics,
+    getTemperature(range, component, since) {
+        const params = new URLSearchParams({ range, component });
+        if (since) {
+            params.set('since', since);
+        }
+        return getJSON('/temperature/history?' + params);
+    },
 };
