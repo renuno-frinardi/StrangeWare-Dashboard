@@ -22,6 +22,7 @@ COPY --chown=10001:10001 --from=build /out/data/ /data/
 
 # Expose and setup ENV
 ENV SW_NETWORK_STATE_FILE=/data/network-state.json
+ENV SW_TEMPERATURE_STATE_FILE=/data/temperature-history.json
 USER 10001:10001
 EXPOSE 8080
 ENTRYPOINT ["/strangeware-backend"]
