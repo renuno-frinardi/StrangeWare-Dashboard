@@ -383,3 +383,20 @@
     font-variant-numeric: tabular-nums;
     overflow-wrap: anywhere;
 }
+
+.load-periods {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: var(--space-1);
+    text-align: center;
+}
+
+.load-periods > div + div {
+    border-left: 1px solid var(--border);
+}
+
+.load-periods dt {
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    color: var(--text-muted);
+}

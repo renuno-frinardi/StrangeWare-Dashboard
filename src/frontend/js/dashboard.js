@@ -146,8 +146,10 @@ function renderDashboard(m) {
     getEl('#server-hostname').textContent = host.hostname || '-';
     getEl('#info-uptime').textContent = formatUptime(host.uptime_sec);
 
-    const loadText = [m.load?.avg1, m.load?.avg5, m.load?.avg15].map(value => value?.toFixed(2) ?? '—').join(' - ');
-    getEl('#info-load').textContent = loadText;
+    for (const minutes of [1, 5, 15]) {
+        const average = m.load?.[`avg${minutes}`];
+        getEl(`#load-${minutes}`).textContent = average?.toFixed(2) ?? '—';
+    }
 
     const osText = host.os ? `${host.os}${host.platform ? ' | ' + host.platform : ''}` : '-';
     getEl('#info-os').textContent = osText;
