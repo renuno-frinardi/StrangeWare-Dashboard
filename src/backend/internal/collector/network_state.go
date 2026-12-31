@@ -45,6 +45,10 @@ func loadNetworkState(path string) (networkState, error) {
 
 // Saving network recap
 func saveNetworkState(path string, state networkState) error {
+	return saveJSON(path, state)
+}
+
+func saveJSON(path string, state any) error {
 	if path == "" {
 		return nil
 	}
@@ -52,7 +56,7 @@ func saveNetworkState(path string, state networkState) error {
 	if err := os.MkdirAll(dir, 0700); err != nil {
 		return err
 	}
-	tmp, err := os.CreateTemp(dir, ".network-state-*")
+	tmp, err := os.CreateTemp(dir, ".state-*")
 	if err != nil {
 		return err
 	}
