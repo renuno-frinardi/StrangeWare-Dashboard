@@ -1,20 +1,39 @@
-// Package main - entry point for StrangeWare Dashboard backend
+// Package main starts the StrangeWare Dashboard API.
 package main
 
-// Import packages for logger and other module
 import (
+	"context"
+	"errors"
 	"log"
+	"net/http"
+	"os"
+	"os/signal"
+	"syscall"
+	"time"
+
 	"strangeware-dashboard/internal/config"
 	"strangeware-dashboard/internal/server"
 )
 
-// Main entrypoint of the file
 func main() {
-	cfg := config.Load()
-	srv := server.New(cfg)
-
+	ctx, cancel := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer cancel()
+	srv, stop := server.New(config.Load())
 	log.Printf("[Dashboard BE] StrangeWare API listening on %s", srv.Addr)
-	if err := srv.ListenAndServe(); err != nil {
-		log.Fatalf("[Dashboard BE] (ERROR) Server Stopped: %v", err)
+	result := make(chan error, 1)
+	go func() { result <- srv.ListenAndServe() }()
+	select {
+	case err := <-result:
+		stop()
+		if !errors.Is(err, http.ErrServerClosed) {
+			log.Fatal(err)
+		}
+	case <-ctx.Done():
+		timeout, done := context.WithTimeout(context.Background(), 5*time.Second)
+		defer done()
+		if err := srv.Shutdown(timeout); err != nil {
+			log.Printf("Shutdown: %v", err)
+		}
+		stop()
 	}
 }
