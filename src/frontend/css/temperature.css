@@ -1,0 +1,199 @@
+/* Temperature CSS - All temperature metric style for frontend */
+
+/* [Section 1] Main Temperature Section */
+.temperature {
+    font-variant-numeric: tabular-nums;
+    min-width: 0;
+}
+
+.temperature .metric-header,
+.temperature-legend {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+    padding: var(--space-3) var(--space-5);
+}
+
+.temperature h2 {
+    font-size: var(--text-lg);
+    letter-spacing: inherit;
+}
+
+/* [Section 2] Temperature ranges */
+.temperature-ranges {
+    display: flex;
+    gap: 1px;
+    background: #555;
+    border: 1px solid #555;
+    border-radius: var(--radius-sm);
+}
+
+.temperature-ranges button {
+    padding: 6px 16px;
+    background: #252525;
+    color: #ededed;
+    font-size: var(--text-sm);
+    font-weight: var(--fw-semibold);
+}
+
+.temperature-ranges button:hover { background: #414141; }
+.temperature-ranges button[aria-pressed="true"] {
+    background: var(--crit);
+    color: white;
+}
+
+/* [Section 3] Temperature components */
+.temperature-components {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.temperature-components button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-1);
+    padding: var(--space-3) var(--space-5);
+    background: var(--surface);
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+    font-weight: var(--fw-semibold);
+}
+
+.temperature-components strong {
+    color: var(--text);
+    font-size: var(--text-lg);
+}
+
+.temperature-components .missing {
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+}
+
+.temperature-components button:hover { background: var(--surface-hover); }
+
+.temperature-components button[aria-pressed="true"] {
+    background: linear-gradient(var(--accent-soft), var(--accent-soft)), var(--surface);
+    color: var(--accent-text);
+    box-shadow: inset 0 -3px var(--accent);
+}
+
+@media (max-width: 920px) {
+    .temperature-components { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 480px) {
+    .temperature-components button {
+        flex-direction: column;
+        padding: var(--space-2);
+    }
+}
+
+/* [Section 4] Temperature metadata */
+.temperature-legend {
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+}
+
+#temperature-source {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--text);
+    font-weight: var(--fw-semibold);
+    overflow-wrap: anywhere;
+}
+
+#temperature-source::before {
+    content: "";
+    width: 20px;
+    height: 3px;
+    background: var(--accent);
+}
+
+/* [Section 5] Temperature graph */
+.temperature-plot {
+    position: relative;
+    height: clamp(300px, 24vw, 340px);
+    margin: 0 var(--space-4) var(--space-3);
+}
+
+#temperature-chart {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: crosshair;
+    touch-action: pan-y;
+}
+
+/* [Section 6] Temperature Tooltip/Highlight */
+.temperature-cursor,
+.temperature-tooltip {
+    position: absolute;
+    pointer-events: none;
+}
+
+.temperature-cursor {
+    top: 12px;
+    bottom: 30px;
+    border-left: 1px dashed var(--text-muted);
+}
+
+.temperature-tooltip {
+    top: var(--space-4);
+    white-space: pre;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    box-shadow: var(--shadow-pop);
+    padding: var(--space-2) var(--space-3);
+    font-size: var(--text-sm);
+    font-weight: var(--fw-semibold);
+}
+
+/* [Section 7] Temperature stats */
+.temperature-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: var(--border);
+    gap: 1px;
+    border-top: 1px solid var(--border);
+}
+
+.temperature-stats div {
+    background: var(--surface-2);
+    text-align: center;
+    padding: var(--space-3);
+}
+
+.temperature-stats dt {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.temperature-stats dd {
+    font-size: var(--text-xl);
+    font-weight: var(--fw-semibold);
+}
+
+#temp-current[data-level="ok"] { color: var(--ok); }
+#temp-current[data-level="warn"] { color: var(--warn); }
+#temp-current[data-level="crit"] { color: var(--accent-text); }
+
+@media (max-width: 640px) {
+    .temperature .metric-header { justify-content: center; }
+    .temperature-plot { height: 240px; margin-inline: var(--space-2); }
+    .temperature-stats { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    #temperature-chart { transition: opacity 300ms ease; }
+    .temperature[aria-busy="true"] canvas { opacity: 0.45; }
+}
