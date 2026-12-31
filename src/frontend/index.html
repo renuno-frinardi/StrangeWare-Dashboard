@@ -18,6 +18,7 @@
     <link rel="stylesheet" href="/css/base.css"/>
     <link rel="stylesheet" href="/css/layout.css"/>
     <link rel="stylesheet" href="/css/components.css"/>
+    <link rel="stylesheet" href="/css/temperature.css"/>
 </head>
 <body>
     <div class="app">
@@ -189,6 +190,36 @@
                     </article>
                 </section>
 
+                <section class="card temperature" aria-labelledby="temperature-heading">
+                    <header class="metric-header">
+                        <h2 id="temperature-heading">Temperature History</h2>
+                        <div class="temperature-ranges" role="group" aria-label="Rentang waktu"></div>
+                    </header>
+                    <div class="temperature-components" role="group" aria-label="Pilih komponen untuk grafik suhu">
+                        <button type="button" value="cpu"><span>CPU</span><strong>—</strong></button>
+                        <button type="button" value="memory"><span>Memory</span><strong>—</strong></button>
+                        <button type="button" value="gpu"><span>GPU</span><strong>—</strong></button>
+                        <button type="button" value="motherboard"><span>Motherboard</span><strong>—</strong></button>
+                    </div>
+                    <div class="temperature-legend">
+                        <span id="temperature-source">CPU Temperature</span>
+                        <span id="temperature-status" role="status">Loading…</span>
+                    </div>
+                    <div class="temperature-plot">
+                        <canvas id="temperature-chart" tabindex="0" role="img"
+                            aria-label="Riwayat suhu CPU dalam derajat Celsius. Gunakan panah kiri atau kanan untuk memeriksa sampel."
+                            aria-describedby="temperature-summary"></canvas>
+                        <div class="temperature-cursor" hidden></div>
+                        <div class="temperature-tooltip" role="status" hidden></div>
+                    </div>
+                    <dl class="temperature-stats" id="temperature-summary">
+                        <div><dt>Current</dt><dd id="temp-current">—</dd></div>
+                        <div><dt>Minimum</dt><dd id="temp-min">—</dd></div>
+                        <div><dt>Average</dt><dd id="temp-avg">—</dd></div>
+                        <div><dt>Maximum</dt><dd id="temp-max">—</dd></div>
+                    </dl>
+                </section>
+
                 <!-- System Info -->
                 <section class="card info-grid" aria-label="Informasi sistem">
                     <article class="info-card">
@@ -236,6 +267,7 @@
     <script src="/js/api.js"></script>
     <script src="/js/ui.js"></script>
     <script src="/js/dashboard.js"></script>
+    <script src="/js/temperature.js"></script>
     <script src="/js/main.js"></script>
 </body>
 </html>
