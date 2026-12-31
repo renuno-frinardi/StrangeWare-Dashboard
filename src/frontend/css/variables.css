@@ -11,11 +11,18 @@
     --space-6: 24px;
     --space-8: 32px;
 
-    /* Radius Setiup */
-    --radius-sm: 4px;
-    --radius-md: 6px;
-    --radius-lg: 8px;
-    --radius-full: 10px;
+    /* Radius */
+    --radius-sm: 2px;
+    --radius-md: 3px;
+    --radius-lg: 4px;
+    --radius-full: 6px;
+
+    /* Metric panel */
+    --meter-size: 210px;
+    --meter-stroke: 11;
+    --meter-network-stroke: 8;
+    --meter-transition: 500ms ease-out;
+    --metric-header: #303030;
 
     /* Typography */
     --font-sans: 'Inter', 'Inter Local', sans-serif;
@@ -75,11 +82,11 @@
     --crit-soft: rgba(185, 56, 56, 0.16);
 
     /* Elevation */
-    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.5), 0 8px 24px rgba(0, 0, 0, 0.3);
+    --shadow-card: 0 3px 5px rgba(0, 0, 0, 0.28);
     --shadow-pop: 0 12px 32px rgba(0, 0, 0, 0.6);
 
     /* UI Controls */
-    --progress-track: #303030;
+    --progress-track: #414141;
     --scrollbar-thumb: #414141;
 }
 
