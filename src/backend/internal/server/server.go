@@ -15,11 +15,19 @@ import (
 )
 
 // Create http server for all route
-func New(cfg config.Config) *http.Server {
+func New(cfg config.Config) (*http.Server, func()) {
 	ctx, stopCollector := context.WithCancel(context.Background())
 	c := collector.New(ctx, cfg.NetworkStateFile)
 
+	temperatures := collector.NewTemperatureMonitor(cfg.Temperature)
+	done := make(chan struct{})
+	go func() {
+		defer close(done)
+		temperatures.Run(ctx)
+	}()
+
 	mux := http.NewServeMux()
+	mux.Handle("GET /api/v1/temperature/history", handlers.TemperatureHistory(temperatures))
 
 	// Backend API route definition
 	mux.Handle("GET /api/v1/metrics", handlers.NewMetricsHandler(c))
@@ -31,8 +39,10 @@ func New(cfg config.Config) *http.Server {
 		WriteTimeout: 30 * time.Second,
 		IdleTimeout:  60 * time.Second,
 	}
-	srv.RegisterOnShutdown(stopCollector)
-	return srv
+	return srv, func() {
+		stopCollector()
+		<-done
+	}
 }
 
 // Add logging and panic recovery to each API endpoint
